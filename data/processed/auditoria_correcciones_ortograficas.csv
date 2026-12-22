@@ -1,0 +1,94 @@
+﻿sk_producto,sku_codigo,correcciones_aplicadas,categoria_dataset_original,cat_reglas_antes,cat_reglas_despues,rescatado_de_otros,ordenes_afectadas
+1759,SKU-1759,pisicna->piscina,Otros,Otros,Jardín y Exterior,True,14
+343,SKU-0343,carapa->carpa,Otros,Otros,Jardín y Exterior,True,3
+584,SKU-0584,depildora->depiladora,Otros,Otros,Belleza y Cuidado Personal,True,3
+1408,SKU-1408,masajedor->masajeador,Otros,Otros,Belleza y Cuidado Personal,True,3
+1409,SKU-1409,masajedor->masajeador,Otros,Otros,Belleza y Cuidado Personal,True,3
+1312,SKU-1312,maleeta->maleta,Otros,Otros,Hogar y Organización,True,2
+1407,SKU-1407,masajedor->masajeador,Otros,Otros,Belleza y Cuidado Personal,True,2
+1730,SKU-1730,picina->piscina,Otros,Otros,Jardín y Exterior,True,2
+91,SKU-0091,masajeado->masajeador,Otros,Otros,Belleza y Cuidado Personal,True,1
+120,SKU-0120,celula->celular,Otros,Otros,Tecnología y Electrónica,True,1
+241,SKU-0241,bicileta->bicicleta,Otros,Otros,Deporte y Fitness,True,1
+585,SKU-0585,depildora->depiladora,Otros,Otros,Belleza y Cuidado Personal,True,1
+609,SKU-0609,"dpiladora->depiladora, cirstal->cristal",Otros,Otros,Belleza y Cuidado Personal,True,1
+624,SKU-0624,masajeado->masajeador,Otros,Otros,Belleza y Cuidado Personal,True,1
+1406,SKU-1406,masajedor->masajeador,Otros,Otros,Belleza y Cuidado Personal,True,1
+1564,SKU-1564,ortinas->cortinas,Otros,Otros,Iluminación y Decoración,True,1
+1642,SKU-1642,"depiladopr->depilador, faci->facial",Otros,Otros,Belleza y Cuidado Personal,True,1
+1691,SKU-1691,"paralnte->parlante, microfno->microfono",Otros,Otros,Tecnología y Electrónica,True,1
+996,SKU-0996,almoadilla->almohadilla,Automóvil y Moto,Automóvil y Moto,Automóvil y Moto,False,60
+1004,SKU-1004,almoadilla->almohadilla,Automóvil y Moto,Automóvil y Moto,Automóvil y Moto,False,14
+998,SKU-0998,almoadilla->almohadilla,Automóvil y Moto,Automóvil y Moto,Automóvil y Moto,False,8
+559,SKU-0559,portati->portatil,Belleza y Cuidado Personal,Belleza y Cuidado Personal,Belleza y Cuidado Personal,False,6
+1620,SKU-1620,lampar->lampara,Iluminación y Decoración,Iluminación y Decoración,Iluminación y Decoración,False,6
+734,SKU-0734,balanco->blanco,Iluminación y Decoración,Iluminación y Decoración,Iluminación y Decoración,False,5
+677,SKU-0677,naraja->naranja,Cocina y Electrodomésticos,Cocina y Electrodomésticos,Cocina y Electrodomésticos,False,4
+52,SKU-0052,multicolo->multicolor,Navidad y Estacional,Navidad y Estacional,Navidad y Estacional,False,3
+1001,SKU-1001,almoadilla->almohadilla,Automóvil y Moto,Automóvil y Moto,Automóvil y Moto,False,3
+1184,SKU-1184,portati->portatil,Cocina y Electrodomésticos,Cocina y Electrodomésticos,Cocina y Electrodomésticos,False,3
+1353,SKU-1353,rectractil->retractil,Jardín y Exterior,Jardín y Exterior,Jardín y Exterior,False,3
+992,SKU-0992,almoadil->almohadilla,Automóvil y Moto,Automóvil y Moto,Automóvil y Moto,False,2
+1102,SKU-1102,contro->control,Iluminación y Decoración,Iluminación y Decoración,Iluminación y Decoración,False,2
+1177,SKU-1177,multiudso->multiuso,Otros,Otros,Otros,False,2
+1703,SKU-1703,cmaleta->con maleta,Hogar y Organización,Hogar y Organización,Hogar y Organización,False,2
+1818,SKU-1818,contro->control,Automóvil y Moto,Automóvil y Moto,Automóvil y Moto,False,2
+53,SKU-0053,multicolo->multicolor,Navidad y Estacional,Navidad y Estacional,Navidad y Estacional,False,1
+58,SKU-0058,blcanco->blanco,Navidad y Estacional,Navidad y Estacional,Navidad y Estacional,False,1
+66,SKU-0066,"rgn->rgb, pisicna->piscina",Iluminación y Decoración,Iluminación y Decoración,Iluminación y Decoración,False,1
+102,SKU-0102,inalambric->inalambrico,Belleza y Cuidado Personal,Belleza y Cuidado Personal,Belleza y Cuidado Personal,False,1
+128,SKU-0128,anguera->manguera,Jardín y Exterior,Jardín y Exterior,Jardín y Exterior,False,1
+159,SKU-0159,microfon->microfono,Tecnología y Electrónica,Tecnología y Electrónica,Tecnología y Electrónica,False,1
+206,SKU-0206,inteligent->inteligente,Deporte y Fitness,Deporte y Fitness,Deporte y Fitness,False,1
+305,SKU-0305,maquilla->maquillaje,Hogar y Organización,Hogar y Organización,Belleza y Cuidado Personal,False,1
+328,SKU-0328,inalamabrica->inalambrica,Jardín y Exterior,Jardín y Exterior,Jardín y Exterior,False,1
+349,SKU-0349,baterua->bateria,Tecnología y Electrónica,Tecnología y Electrónica,Tecnología y Electrónica,False,1
+440,SKU-0440,profsional->profesional,Otros,Otros,Otros,False,1
+447,SKU-0447,retractril->retractil,Iluminación y Decoración,Iluminación y Decoración,Iluminación y Decoración,False,1
+554,SKU-0554,pisicina->piscina,Iluminación y Decoración,Iluminación y Decoración,Iluminación y Decoración,False,1
+560,SKU-0560,portati->portatil,Belleza y Cuidado Personal,Belleza y Cuidado Personal,Belleza y Cuidado Personal,False,1
+583,SKU-0583,depiladorsa->depiladora,Belleza y Cuidado Personal,Belleza y Cuidado Personal,Belleza y Cuidado Personal,False,1
+602,SKU-0602,uniodades->unidades,Cocina y Electrodomésticos,Cocina y Electrodomésticos,Cocina y Electrodomésticos,False,1
+632,SKU-0632,pisicna->piscina,Iluminación y Decoración,Iluminación y Decoración,Iluminación y Decoración,False,1
+655,SKU-0655,organizad->organizador,Hogar y Organización,Hogar y Organización,Hogar y Organización,False,1
+673,SKU-0673,etrellas->estrellas,Otros,Otros,Otros,False,1
+733,SKU-0733,soport->soporte,Iluminación y Decoración,Iluminación y Decoración,Iluminación y Decoración,False,1
+863,SKU-0863,girnalda->guirnalda,Navidad y Estacional,Navidad y Estacional,Navidad y Estacional,False,1
+903,SKU-0903,impiador->limpiador,Otros,Otros,Otros,False,1
+923,SKU-0923,bkanco->blanco,Navidad y Estacional,Navidad y Estacional,Navidad y Estacional,False,1
+989,SKU-0989,almoadilla->almohadilla,Automóvil y Moto,Automóvil y Moto,Automóvil y Moto,False,1
+993,SKU-0993,almoadill->almohadilla,Automóvil y Moto,Automóvil y Moto,Automóvil y Moto,False,1
+994,SKU-0994,almoadill->almohadilla,Automóvil y Moto,Automóvil y Moto,Automóvil y Moto,False,1
+995,SKU-0995,almoadill->almohadilla,Automóvil y Moto,Automóvil y Moto,Automóvil y Moto,False,1
+997,SKU-0997,almoadilla->almohadilla,Automóvil y Moto,Automóvil y Moto,Automóvil y Moto,False,1
+999,SKU-0999,almoadilla->almohadilla,Automóvil y Moto,Automóvil y Moto,Automóvil y Moto,False,1
+1000,SKU-1000,almoadilla->almohadilla,Automóvil y Moto,Automóvil y Moto,Automóvil y Moto,False,1
+1002,SKU-1002,almoadilla->almohadilla,Automóvil y Moto,Automóvil y Moto,Automóvil y Moto,False,1
+1003,SKU-1003,almoadilla->almohadilla,Automóvil y Moto,Automóvil y Moto,Automóvil y Moto,False,1
+1005,SKU-1005,almoadilla->almohadilla,Automóvil y Moto,Automóvil y Moto,Automóvil y Moto,False,1
+1006,SKU-1006,almoadilla->almohadilla,Automóvil y Moto,Automóvil y Moto,Automóvil y Moto,False,1
+1145,SKU-1145,licuadroa->licuadora,Iluminación y Decoración,Iluminación y Decoración,Cocina y Electrodomésticos,False,1
+1205,SKU-1205,contro->control,Iluminación y Decoración,Iluminación y Decoración,Iluminación y Decoración,False,1
+1227,SKU-1227,muticolor->multicolor,Navidad y Estacional,Navidad y Estacional,Navidad y Estacional,False,1
+1378,SKU-1378,inoxidabl->inoxidable,Otros,Otros,Otros,False,1
+1422,SKU-1422,noteboo->notebook,Otros,Otros,Otros,False,1
+1426,SKU-1426,microfo->microfono,Iluminación y Decoración,Iluminación y Decoración,Iluminación y Decoración,False,1
+1463,SKU-1463,picdor->picador,Tecnología y Electrónica,Tecnología y Electrónica,Cocina y Electrodomésticos,False,1
+1470,SKU-1470,automovi->automovil,Automóvil y Moto,Automóvil y Moto,Automóvil y Moto,False,1
+1476,SKU-1476,celula->celular,Tecnología y Electrónica,Tecnología y Electrónica,Tecnología y Electrónica,False,1
+1612,SKU-1612,vampolleta->ampolleta,Iluminación y Decoración,Iluminación y Decoración,Iluminación y Decoración,False,1
+1700,SKU-1700,inoxidab->inoxidable,Jardín y Exterior,Jardín y Exterior,Jardín y Exterior,False,1
+1702,SKU-1702,cmaleta->con maleta,Hogar y Organización,Hogar y Organización,Hogar y Organización,False,1
+1784,SKU-1784,alumino->aluminio,Automóvil y Moto,Automóvil y Moto,Automóvil y Moto,False,1
+1824,SKU-1824,volant->volante,Automóvil y Moto,Automóvil y Moto,Automóvil y Moto,False,1
+1857,SKU-1857,recargab->recargable,Belleza y Cuidado Personal,Belleza y Cuidado Personal,Belleza y Cuidado Personal,False,1
+1866,SKU-1866,limpiado->limpiador,Otros,Otros,Otros,False,1
+2029,SKU-2029,impermeabl->impermeable,Iluminación y Decoración,Iluminación y Decoración,Iluminación y Decoración,False,1
+2084,SKU-2084,eletrico->electrico,Otros,Otros,Otros,False,1
+2097,SKU-2097,plegabl->plegable,Hogar y Organización,Hogar y Organización,Hogar y Organización,False,1
+2206,SKU-2206,reutilzable->reutilizable,Hogar y Organización,Hogar y Organización,Hogar y Organización,False,1
+2214,SKU-2214,balanco->blanco,Iluminación y Decoración,Iluminación y Decoración,Iluminación y Decoración,False,1
+2239,SKU-MASKED,exterio->exterior,Iluminación y Decoración,Iluminación y Decoración,Iluminación y Decoración,False,1
+2248,SKU-MASKED,xbarra->barra,Iluminación y Decoración,Iluminación y Decoración,Iluminación y Decoración,False,1
+2249,SKU-MASKED,xcepillo->cepillo,Belleza y Cuidado Personal,Belleza y Cuidado Personal,Belleza y Cuidado Personal,False,1
+2250,SKU-MASKED,xlampara->lampara,Iluminación y Decoración,Iluminación y Decoración,Iluminación y Decoración,False,1

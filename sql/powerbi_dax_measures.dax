@@ -1,0 +1,61 @@
+// =============================================================================
+// Medidas DAX para Power BI — Modelo Estrella E-commerce Chile (2023-2025)
+// Tablas: fact_ventas_anon, dim_calendario, dim_canal, dim_producto_anon
+// =============================================================================
+
+Venta Bruta CLP =
+CALCULATE(
+    SUM(fact_ventas_anon[venta_bruta_clp]),
+    fact_ventas_anon[es_valida] = 1
+)
+
+Venta Neta Con Precio CLP =
+CALCULATE(
+    SUM(fact_ventas_anon[venta_neta_clp]),
+    fact_ventas_anon[es_valida] = 1,
+    fact_ventas_anon[venta_neta_clp] > 0
+)
+
+Ganancia Neta Total CLP =
+SUM(fact_ventas_anon[ganancia_neta_clp])
+
+Ganancia Con Precio CLP =
+CALCULATE(
+    SUM(fact_ventas_anon[ganancia_neta_clp]),
+    fact_ventas_anon[es_valida] = 1,
+    fact_ventas_anon[venta_neta_clp] > 0
+)
+
+Margen Neto Ponderado % =
+DIVIDE([Ganancia Con Precio CLP], [Venta Neta Con Precio CLP], BLANK())
+
+Tasa Incidencia % =
+DIVIDE(
+    CALCULATE(COUNTROWS(fact_ventas_anon), fact_ventas_anon[es_incidencia] = 1),
+    COUNTROWS(fact_ventas_anon),
+    0
+)
+
+Perdida Pricing CLP =
+CALCULATE(
+    SUM(fact_ventas_anon[ganancia_neta_clp]),
+    fact_ventas_anon[es_perdida_pricing] = 1
+)
+
+Ticket Promedio Bruto CLP =
+DIVIDE(
+    [Venta Bruta CLP],
+    CALCULATE(COUNTROWS(fact_ventas_anon), fact_ventas_anon[es_valida] = 1, fact_ventas_anon[venta_bruta_clp] > 0),
+    BLANK()
+)
+
+Lift Afinidad Categoria Canal =
+VAR OrdValPar = CALCULATE(COUNTROWS(fact_ventas_anon), fact_ventas_anon[es_valida] = 1)
+VAR OrdValCanal = CALCULATE(COUNTROWS(fact_ventas_anon), fact_ventas_anon[es_valida] = 1, ALL(dim_producto_anon[categoria_inferida]))
+VAR OrdValCatGlobal = CALCULATE(COUNTROWS(fact_ventas_anon), fact_ventas_anon[es_valida] = 1, ALL(dim_canal[canal]))
+VAR OrdValGlobal = CALCULATE(COUNTROWS(fact_ventas_anon), fact_ventas_anon[es_valida] = 1, ALL(dim_producto_anon[categoria_inferida]), ALL(dim_canal[canal]))
+RETURN
+DIVIDE(DIVIDE(OrdValPar, OrdValCanal), DIVIDE(OrdValCatGlobal, OrdValGlobal), BLANK())
+
+ACOS Maximo 15pct Util =
+MAX([Margen Neto Ponderado %] - 0.15, 0)

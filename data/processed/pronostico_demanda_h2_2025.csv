@@ -1,0 +1,43 @@
+﻿anio_mes,mes,categoria,ordenes_p10_conservador,ordenes_p50_base,ordenes_p90_seguridad,factor_estacional,ganancia_proyectada_p50_clp,accion_inventario
+2025-06,6,Belleza y Cuidado Personal,26.2,50.2,95.2,0.804,171234,Reposicion controlada segun banda P50-P90
+2025-07,7,Belleza y Cuidado Personal,24.5,48.7,96.0,0.757,166184,Mes valle: negociar stock y optimizar pauta
+2025-08,8,Belleza y Cuidado Personal,23.7,48.9,99.8,0.764,166915,Mes valle: negociar stock y optimizar pauta
+2025-09,9,Belleza y Cuidado Personal,23.5,50.2,105.9,0.804,171234,Mes valle: negociar stock y optimizar pauta
+2025-10,10,Belleza y Cuidado Personal,26.4,57.9,126.0,1.071,197630,Escalar stock Q4 (Cyber/Black Friday)
+2025-11,11,Belleza y Cuidado Personal,30.8,69.6,155.8,1.544,237362,Escalar stock Q4 (Cyber/Black Friday)
+2025-06,6,Cocina y Electrodomésticos,37.5,69.4,127.8,1.137,174720,Reposicion controlada segun banda P50-P90
+2025-07,7,Cocina y Electrodomésticos,33.6,64.5,122.9,0.98,162174,Mes valle: negociar stock y optimizar pauta
+2025-08,8,Cocina y Electrodomésticos,28.4,56.6,111.7,0.755,142344,Mes valle: negociar stock y optimizar pauta
+2025-09,9,Cocina y Electrodomésticos,25.2,51.9,105.9,0.635,130543,Mes valle: negociar stock y optimizar pauta
+2025-10,10,Cocina y Electrodomésticos,26.0,55.1,116.0,0.718,138764,Escalar stock Q4 (Cyber/Black Friday)
+2025-11,11,Cocina y Electrodomésticos,26.2,57.4,124.3,0.778,144450,Escalar stock Q4 (Cyber/Black Friday)
+2025-06,6,Hogar y Organización,29.0,56.6,109.3,0.678,173528,Reposicion controlada segun banda P50-P90
+2025-07,7,Hogar y Organización,27.5,55.8,112.1,0.66,171245,Mes valle: negociar stock y optimizar pauta
+2025-08,8,Hogar y Organización,24.1,50.7,105.7,0.545,155596,Mes valle: negociar stock y optimizar pauta
+2025-09,9,Hogar y Organización,24.2,52.7,113.7,0.589,161794,Mes valle: negociar stock y optimizar pauta
+2025-10,10,Hogar y Organización,24.9,56.2,125.1,0.669,172390,Escalar stock Q4 (Cyber/Black Friday)
+2025-11,11,Hogar y Organización,27.5,63.8,146.6,0.864,195894,Escalar stock Q4 (Cyber/Black Friday)
+2025-06,6,Jardín y Exterior,9.0,25.0,66.6,0.416,57514,Reposicion controlada segun banda P50-P90
+2025-07,7,Jardín y Exterior,8.1,24.1,68.1,0.388,55519,Mes valle: negociar stock y optimizar pauta
+2025-08,8,Jardín y Exterior,8.7,27.1,80.6,0.492,62522,Mes valle: negociar stock y optimizar pauta
+2025-09,9,Jardín y Exterior,7.9,26.1,81.6,0.454,60070,Mes valle: negociar stock y optimizar pauta
+2025-10,10,Jardín y Exterior,7.6,26.6,87.4,0.473,61308,Reposicion controlada segun banda P50-P90
+2025-11,11,Jardín y Exterior,9.3,33.6,115.2,0.757,77544,Reposicion controlada segun banda P50-P90
+2025-06,6,Iluminación y Decoración,17.0,37.0,78.9,0.942,172057,Reposicion controlada segun banda P50-P90
+2025-07,7,Iluminación y Decoración,16.1,36.6,81.6,0.922,170246,Mes valle: negociar stock y optimizar pauta
+2025-08,8,Iluminación y Decoración,15.2,36.2,84.1,0.902,168415,Mes valle: negociar stock y optimizar pauta
+2025-09,9,Iluminación y Decoración,12.4,30.8,74.8,0.656,143574,Mes valle: negociar stock y optimizar pauta
+2025-10,10,Iluminación y Decoración,14.7,37.7,94.7,0.981,175624,Reposicion controlada segun banda P50-P90
+2025-11,11,Iluminación y Decoración,14.8,39.4,102.5,1.07,183395,Reposicion controlada segun banda P50-P90
+2025-06,6,Tecnología y Electrónica,12.1,23.2,44.0,1.322,85838,Mantener stock minimo (ciclo agotado)
+2025-07,7,Tecnología y Electrónica,10.1,20.4,40.3,1.024,75538,Mes valle: negociar stock y optimizar pauta
+2025-08,8,Tecnología y Electrónica,8.4,17.7,36.3,0.77,65497,Mes valle: negociar stock y optimizar pauta
+2025-09,9,Tecnología y Electrónica,8.1,17.7,37.5,0.77,65497,Mes valle: negociar stock y optimizar pauta
+2025-10,10,Tecnología y Electrónica,8.7,19.7,42.9,0.947,72629,Mantener stock minimo (ciclo agotado)
+2025-11,11,Tecnología y Electrónica,8.9,20.6,46.2,1.035,75944,Mantener stock minimo (ciclo agotado)
+2025-06,6,Automóvil y Moto,11.8,28.7,67.7,0.773,161151,Reposicion controlada segun banda P50-P90
+2025-07,7,Automóvil y Moto,12.4,31.5,78.1,0.936,177307,Mes valle: negociar stock y optimizar pauta
+2025-08,8,Automóvil y Moto,12.1,32.4,83.9,0.985,181874,Mes valle: negociar stock y optimizar pauta
+2025-09,9,Automóvil y Moto,9.6,27.1,73.8,0.692,152432,Mes valle: negociar stock y optimizar pauta
+2025-10,10,Automóvil y Moto,10.4,30.7,87.0,0.887,172619,Reposicion controlada segun banda P50-P90
+2025-11,11,Automóvil y Moto,10.5,32.4,95.5,0.985,181874,Reposicion controlada segun banda P50-P90

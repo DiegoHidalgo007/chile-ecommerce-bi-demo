@@ -1,0 +1,19 @@
+# Raw / private spreadsheets (NEVER commit raw operational workbooks)
+*.xlsx
+*.xls
+*.xlsm
+data/raw/
+
+# Python / Jupyter
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+.ipynb_checkpoints/
+
+# Secrets & OS
+.env
+.env.*
+.DS_Store
+Thumbs.db
