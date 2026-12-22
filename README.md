@@ -3,6 +3,7 @@
 **End-to-End Data Cleaning, Star Schema (SQL/DAX), Interactive Dashboard, Prescriptive What-If Simulator & 4 Machine Learning Modules (K-Means, Return Risk, Spanish NLP, Walk-Forward Forecasting)**
 
 [![Live Interactive Dashboard](https://img.shields.io/badge/📊_Dashboard_en_Vivo-GitHub_Pages-10B981?style=for-the-badge)](https://diegohidalgo007.github.io/chile-ecommerce-bi-demo/dashboard/)
+[![CI Tests](https://github.com/DiegoHidalgo007/chile-ecommerce-bi-demo/actions/workflows/ci.yml/badge.svg)](https://github.com/DiegoHidalgo007/chile-ecommerce-bi-demo/actions/workflows/ci.yml)
 [![LinkedIn](https://img.shields.io/badge/LinkedIn-Diego_Hidalgo_Andreu-0A66C2?style=for-the-badge)](https://www.linkedin.com/in/diego-hidalgo-data/)
 [![Python](https://img.shields.io/badge/Python-3.11+-3776AB?style=for-the-badge)](https://www.python.org/)
 [![SQL DuckDB](https://img.shields.io/badge/SQL-DuckDB_%2F_DAX-F59E0B?style=for-the-badge)](sql/analytics_queries.sql)
@@ -50,6 +51,10 @@ chile-ecommerce-bi-analytics/
 │   ├── 02_return_risk_classification.ipynb   # Notebook didáctico: Logistic Reg. vs Random Forest
 │   ├── 03_nlp_product_categorization.ipynb   # Notebook didáctico: NLP TF-IDF + LinearSVC Calibrado
 │   └── 04_demand_forecasting_timeseries.ipynb # Notebook didáctico: Series de Tiempo + Walk-Forward Backtest
+├── tests/
+│   └── test_portfolio_integrity.py           # Suite automatizada pytest (Star Schema, Privacidad, SQL, ML)
+├── .github/workflows/
+│   └── ci.yml                                # GitHub Actions CI automático en cada push
 ├── dashboard/
 │   ├── index.html                 # Dashboard interactivo standalone (Plotly.js + Tailwind)
 │   └── app.py                     # Dashboard interactivo en Streamlit + Plotly

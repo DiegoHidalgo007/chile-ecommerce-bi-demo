@@ -6,6 +6,7 @@ Despliegue gratuito: Streamlit Community Cloud apuntando a dashboard/app.py
 """
 
 from pathlib import Path
+import sys
 import numpy as np
 import pandas as pd
 import streamlit as st
@@ -13,6 +14,8 @@ import plotly.express as px
 import plotly.graph_objects as go
 
 ROOT = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(ROOT))
+from src.text_normalizer import normalize_text_with_diff, infer_category_rules
 DATA_DIR = ROOT / "data" / "processed"
 MAIN_CHANNELS = ["Falabella", "Mercado Libre", "Cencosud", "Walmart"]
 
@@ -47,7 +50,7 @@ df_main = df_all[df_all["canal"].isin(MAIN_CHANNELS)].copy()
 st.title("📊 Chile E-commerce Multichannel BI Analytics (2023–2025)")
 st.caption(
     "Dataset 100% anonimizado y escalado por confidencialidad (márgenes %, índices Lift, χ², "
-    "estacionalidad y segmentos ABC–XYZ intactos). Modelo Estrella: 9.577 órdenes · 2.266 SKUs."
+    "estacionalidad y segmentos ABC–XYZ intactos). Modelo Estrella: 9.577 órdenes · 2.231 SKUs."
 )
 
 # Sidebar filters
@@ -81,11 +84,12 @@ c3.metric("Margen Neto Ponderado", f"{margen:.1f}%")
 c4.metric("Órdenes Válidas", f"{ord_v:,}".replace(",", "."))
 c5.metric("Tasa de Incidencia", f"{inc_pct:.1f}%")
 
-tab1, tab2, tab3, tab4 = st.tabs([
+tab1, tab2, tab3, tab4, tab5 = st.tabs([
     "📈 Ejecutivo & Canales",
     "🗺️ Afinidad & Estacionalidad",
     "🧱 Profit Bridge & ABC–XYZ",
     "🎛️ Simulador What-If",
+    "🤖 ML Playground en Vivo",
 ])
 
 with tab1:
@@ -196,3 +200,70 @@ with tab4:
     fig_wi.add_bar(x=["Base Actual", "Escenario Simulado"], y=[0, p3 / 1e6], name="+ Mix Nichos Ganadores", marker_color="#2563EB")
     fig_wi.update_layout(barmode="stack", title="Impacto Anual Simulado (MM CLP)", height=400)
     st.plotly_chart(fig_wi, use_container_width=True)
+
+with tab5:
+    st.subheader("🤖 ML Playground en Vivo: Normalizador + Riesgo Pre-Despacho + Forecast H2 2025")
+    col_ml1, col_ml2 = st.columns(2)
+
+    with col_ml1:
+        st.markdown("#### 1. Normalizador Ortográfico + Categorizador (Prueba con Typos)")
+        sample_title = st.text_input(
+            "Escribe un título de producto (prueba errores como 'depiladopr', 'pisicna', 'masajedor', 'bluetooh', 'toallas'):",
+            value="Pack Depiladopr Facial Lazer Recargable Usb",
+        )
+        clean_t, diffs = normalize_text_with_diff(sample_title)
+        pred_cat = infer_category_rules(clean_t)
+        st.write(f"**Texto normalizado:** `{clean_t}`")
+        st.write(f"**Correcciones aplicadas:** `{', '.join(diffs) if diffs else 'Ninguna (0 falsos positivos)'}`")
+        st.success(f"**Categoría asignada:** {pred_cat}")
+
+    with col_ml2:
+        st.markdown("#### 2. Enrutador de Régimen & Semáforo Pre-Despacho")
+        sim_title = st.text_input("Título producto a evaluar:", value="Cortina Roller Duo Zebra 240x240cm")
+        sim_cat = st.selectbox("Categoría:", sorted(cats), index=0)
+        sim_ch = st.selectbox("Canal objetivo:", MAIN_CHANNELS, index=0)
+        sim_price = st.number_input("Precio Venta Bruto (CLP):", min_value=2000, max_value=250000, value=19990, step=1000)
+
+        t_low = normalize_text_with_diff(sim_title)[0]
+        is_seas = sim_cat in {"Navidad y Estacional", "Librería y Escolar"} or any(
+            k in t_low for k in ["navidad", "guirnalda", "piscina", "escolar", "cuaderno", "playa"]
+        )
+        if is_seas:
+            st.info("🗓️ **Régimen ESTACIONAL detectado:** Gestionar con regla de ventana comercial (cortar pauta 12-Dic en Navidad / Feb en Escolar).")
+        else:
+            risk_score = 0.08
+            if any(k in t_low for k in ["roller", "cortina", "bicicleta", "estante", "mueble", "240"]):
+                risk_score += 0.08
+            if any(k in t_low for k in ["vidrio", "dispensador", "espejo", "lampara", "olla"]):
+                risk_score += 0.05
+            if sim_ch in ("Falabella", "Cencosud"):
+                risk_score += 0.03
+            if sim_price < 10000 and sim_ch in ("Falabella", "Cencosud"):
+                risk_score += 0.05
+            if risk_score >= 0.16:
+                st.error(f"🔴 **SEMÁFORO ROJO (Riesgo estimado {risk_score*100:.1f}%):** Bloquear en COD / reforzar embalaje o subir precio piso.")
+            elif risk_score >= 0.12:
+                st.warning(f"🟡 **SEMÁFORO AMARILLO (Riesgo estimado {risk_score*100:.1f}%):** Confirmar dirección vía WhatsApp (Huella Digital V2).")
+            else:
+                st.success(f"🟢 **SEMÁFORO VERDE (Riesgo estimado {risk_score*100:.1f}%):** Apto para escalar en Walmart / Shopify.")
+
+    st.markdown("---")
+    st.markdown("#### 3. Pronóstico de Demanda H2 2025 por Categoría (Bandas P10 / P50 / P90)")
+    fc_path = DATA_DIR / "pronostico_demanda_h2_2025.csv"
+    if fc_path.exists():
+        fc_df = pd.read_csv(fc_path)
+        fc_cat = st.selectbox("Selecciona categoría para ver pronóstico H2 2025:", sorted(fc_df["categoria"].unique()))
+        sub_fc = fc_df[fc_df["categoria"] == fc_cat].sort_values("anio_mes")
+        fig_fc = go.Figure()
+        fig_fc.add_trace(go.Scatter(x=sub_fc["anio_mes"], y=sub_fc["ordenes_p90_seguridad"], mode="lines", line=dict(width=0), showlegend=False))
+        fig_fc.add_trace(go.Scatter(
+            x=sub_fc["anio_mes"], y=sub_fc["ordenes_p10_conservador"], mode="lines", line=dict(width=0),
+            fill="tonexty", fillcolor="rgba(16, 185, 129, 0.22)", name="Banda Incertidumbre 80% (P10-P90)",
+        ))
+        fig_fc.add_trace(go.Scatter(
+            x=sub_fc["anio_mes"], y=sub_fc["ordenes_p50_base"], mode="lines+markers",
+            line=dict(color="#10B981", width=3), name="Pronóstico Base (P50)",
+        ))
+        fig_fc.update_layout(title=f"Pronóstico H2 2025 — {fc_cat} (Órdenes Mensuales)", height=360)
+        st.plotly_chart(fig_fc, use_container_width=True)
+        st.dataframe(sub_fc[["anio_mes", "ordenes_p10_conservador", "ordenes_p50_base", "ordenes_p90_seguridad", "accion_inventario"]], use_container_width=True, hide_index=True)
