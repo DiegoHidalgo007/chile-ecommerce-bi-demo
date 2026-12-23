@@ -124,9 +124,40 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
         <div class="card p-4"><div id="chart-abcxyz" style="height:410px;"></div></div>
       </div>
       <div class="card p-4">
-        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 mb-3">
-          <h2 class="text-base font-bold text-white">Top 40 SKUs por Ganancia Neta (con clasificación ABC–XYZ)</h2>
-          <input id="sku-search" type="text" placeholder="Buscar producto o categoría..." class="bg-slate-800 border border-slate-600 text-sm rounded-lg px-3 py-1.5 text-slate-100 w-full sm:w-72" />
+        <div class="flex flex-col gap-3 mb-3">
+          <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
+            <div>
+              <h2 class="text-base font-bold text-white">Top 40 SKUs por Ganancia Neta (con clasificación ABC–XYZ)</h2>
+              <p id="sku-count" class="text-xs text-slate-400 mt-0.5"></p>
+            </div>
+            <input id="sku-search" type="text" placeholder="Buscar producto..." class="bg-slate-800 border border-slate-600 text-sm rounded-lg px-3 py-1.5 text-slate-100 w-full sm:w-64" />
+          </div>
+          <div class="flex flex-wrap gap-2">
+            <select id="sku-cat" class="bg-slate-800 border border-slate-600 text-xs rounded-lg px-3 py-1.5 text-slate-100">
+              <option value="ALL">Categoría: Todas</option>
+            </select>
+            <select id="sku-margin" class="bg-slate-800 border border-slate-600 text-xs rounded-lg px-3 py-1.5 text-slate-100">
+              <option value="0">Margen mín.: Todos</option>
+              <option value="20">Margen ≥ 20%</option>
+              <option value="25">Margen ≥ 25%</option>
+              <option value="30">Margen ≥ 30%</option>
+              <option value="35">Margen ≥ 35%</option>
+              <option value="40">Margen ≥ 40%</option>
+              <option value="50">Margen ≥ 50%</option>
+            </select>
+            <select id="sku-inc" class="bg-slate-800 border border-slate-600 text-xs rounded-lg px-3 py-1.5 text-slate-100">
+              <option value="100">Incidencia máx.: Todas</option>
+              <option value="5">Incidencia ≤ 5% (Muy bajo)</option>
+              <option value="10">Incidencia ≤ 10% (Seguro)</option>
+              <option value="15">Incidencia ≤ 15% (Moderado)</option>
+            </select>
+            <select id="sku-sort" class="bg-slate-800 border border-slate-600 text-xs rounded-lg px-3 py-1.5 text-slate-100">
+              <option value="ganancia_desc">Orden: Ganancia CLP (Mayor ↓)</option>
+              <option value="margen_desc">Orden: Margen % (Mayor ↓)</option>
+              <option value="ord_desc">Orden: Órdenes Válidas (Mayor ↓)</option>
+              <option value="inc_asc">Orden: Incidencia % (Menor ↑)</option>
+            </select>
+          </div>
         </div>
         <div class="overflow-x-auto max-h-96">
           <table class="w-full text-sm text-left">
@@ -387,13 +418,37 @@ function renderStaticBI() {
     yaxis: { type: "category" }
   }), { responsive: true });
 
-  renderSkuTable("");
+  // Populate SKU table category filter
+  const skuCatSel = document.getElementById("sku-cat");
+  const skuCats = [...new Set(DATA.top_skus.map(s => s.categoria_inferida))].sort();
+  skuCats.forEach(c => { const o = document.createElement("option"); o.value = c; o.textContent = c; skuCatSel.appendChild(o); });
+
+  renderSkuTable();
 }
 
-function renderSkuTable(q) {
-  const ql = q.trim().toLowerCase();
+function renderSkuTable() {
+  const ql = document.getElementById("sku-search").value.trim().toLowerCase();
+  const catF = document.getElementById("sku-cat").value;
+  const minMg = parseFloat(document.getElementById("sku-margin").value) || 0;
+  const maxInc = parseFloat(document.getElementById("sku-inc").value);
+  const sortBy = document.getElementById("sku-sort").value;
+
   const tbody = document.getElementById("sku-tbody");
-  const list = DATA.top_skus.filter(s => !ql || s.producto_normalizado.toLowerCase().includes(ql) || s.categoria_inferida.toLowerCase().includes(ql));
+  let list = DATA.top_skus.filter(s =>
+    (!ql || s.producto_normalizado.toLowerCase().includes(ql) || s.categoria_inferida.toLowerCase().includes(ql)) &&
+    (catF === "ALL" || s.categoria_inferida === catF) &&
+    (s.margen_pct >= minMg) &&
+    (s.inc_pct <= maxInc)
+  );
+
+  if (sortBy === "margen_desc") list.sort((a, b) => b.margen_pct - a.margen_pct);
+  else if (sortBy === "ord_desc") list.sort((a, b) => b.ord_val - a.ord_val);
+  else if (sortBy === "inc_asc") list.sort((a, b) => a.inc_pct - b.inc_pct);
+  else list.sort((a, b) => b.ganancia - a.ganancia);
+
+  const totGan = list.reduce((acc, s) => acc + s.ganancia, 0);
+  document.getElementById("sku-count").textContent = `Mostrando ${list.length} de ${DATA.top_skus.length} SKUs · Ganancia filtrada: ${fmtCLP(totGan)}`;
+
   tbody.innerHTML = list.map(s => `
     <tr class="hover:bg-slate-800/60">
       <td class="px-3 py-2 font-medium text-white">${s.producto_normalizado}</td>
@@ -401,7 +456,7 @@ function renderSkuTable(q) {
       <td class="px-3 py-2"><span class="px-2 py-0.5 rounded bg-slate-700 text-xs font-bold text-sky-300">${s.segmento_abc_xyz}</span></td>
       <td class="px-3 py-2 text-right">${s.ord_val}</td>
       <td class="px-3 py-2 text-right font-semibold text-emerald-400">${fmtCLP(s.ganancia)}</td>
-      <td class="px-3 py-2 text-right">${s.margen_pct.toFixed(1)}%</td>
+      <td class="px-3 py-2 text-right ${s.margen_pct>=35?'text-sky-300 font-semibold':''}">${s.margen_pct.toFixed(1)}%</td>
       <td class="px-3 py-2 text-right ${s.inc_pct>=15?'text-rose-400 font-bold':''}">${s.inc_pct.toFixed(1)}%</td>
       <td class="px-3 py-2 text-xs">${s.candidato_dropi_shopify}</td>
     </tr>
@@ -455,7 +510,8 @@ function switchTab(id) {
 }
 
 ["f-year", "f-channel", "f-cat"].forEach(id => document.getElementById(id).addEventListener("change", renderAll));
-document.getElementById("sku-search").addEventListener("input", e => renderSkuTable(e.target.value));
+document.getElementById("sku-search").addEventListener("input", renderSkuTable);
+["sku-cat", "sku-margin", "sku-inc", "sku-sort"].forEach(id => document.getElementById(id).addEventListener("change", renderSkuTable));
 ["s-pr", "s-in", "s-mx", "s-dm"].forEach(id => document.getElementById(id).addEventListener("input", renderWhatIf));
 
 renderAll();
